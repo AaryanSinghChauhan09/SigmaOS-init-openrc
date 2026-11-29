@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+# SigmaOS Profile Management OpenRC init script
+
+depend() {
+    need localmount
+    after bootmisc
+}
+
+start() {
+    ebegin "Loading SigmaOS profile"
+    /usr/local/bin/sigmaos-profile-load --auto || true
+    eend $?
+}
+
+stop() {
+    return 0
+}

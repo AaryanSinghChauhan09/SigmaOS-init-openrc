@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+# SigmaOS Btrfs Snapshot OpenRC init script
+
+depend() {
+    need localmount
+    after bootmisc
+}
+
+start() {
+    ebegin "Creating SigmaOS Btrfs snapshot"
+    /usr/local/bin/sigmaos-snapshot create --description "openrc-boot $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
+    eend $?
+}
+
+stop() {
+    return 0
+}
