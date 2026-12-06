@@ -1,4 +1,5 @@
 #!/sbin/openrc-run
+set -u
 # SigmaOS Profile Management OpenRC init script
 
 depend() {
