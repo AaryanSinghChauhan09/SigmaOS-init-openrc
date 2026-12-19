@@ -1,6 +1,6 @@
 ---
 name: sigmaos-init-openrc-maintenance
-description: Maintain SigmaOS-init-openrc (sigmaos): OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets the default runlevel to boot. The installer can select this init system via the TUI.
+description: "Maintain SigmaOS-init-openrc (sigmaos): OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets the default runlevel to boot. The installer can select this init system via the TUI."
 ---
 
 # SigmaOS-init-openrc Maintenance & Parity Skill
