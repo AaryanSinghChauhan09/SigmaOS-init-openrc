@@ -15,6 +15,11 @@ openrc --version
 # Validate service files
 rc-service --list
 rc-update show
+# Rust crate (src/ + Cargo.toml) — real implementation alongside the shell tool
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
 ## Rules
