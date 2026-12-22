@@ -26,4 +26,4 @@ Selected during installation via the TUI. Services are managed through the nativ
 
 - [SigmaOS-system-profile](https://github.com/AaryanSinghChauhan09/SigmaOS-system-profile) — Declarative configuration
 - [SigmaOS-btrfs-subvols](https://github.com/AaryanSinghChauhan09/SigmaOS-btrfs-subvols) — Snapshot management
-- [SigmaOS-installer](https://github.com/AaryanSinghChauhan09/SigmaOS-live-installer) — Installation wizard
+- [SigmaOS-live-installer](https://github.com/AaryanSinghChauhan09/SigmaOS-live-installer) — Installation wizard
