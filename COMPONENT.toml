@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-init-openrc"
+name = "SigmaOS-init-openrc"
 kind = "init"
 version = "0.1.0"
 format = "source"
