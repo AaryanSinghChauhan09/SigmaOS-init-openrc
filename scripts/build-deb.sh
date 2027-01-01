@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets 
- OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets 
+ SigmaOS component: OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets 
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
