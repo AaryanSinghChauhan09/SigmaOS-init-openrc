@@ -1,7 +1,8 @@
 ## SigmaOS-init-openrc
 
 - [Home](Home.md)
-- [init-openrc_Wiki](init-openrc_Wiki.md) — SigmaOS-init-openrc Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-init-openrc — Development Plan
+- [init-openrc_Wiki](init-openrc_Wiki.md) — SigmaOS-init-openrc — Component Guide
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-init-openrc — Regression Matrix
 - [SIGMAOS-INIT-OPENRC_Wiki](SIGMAOS-INIT-OPENRC_Wiki.md) — SigmaOS-SigmaOS-init-openrc Component Wiki
 
