@@ -13,23 +13,23 @@ Use this skill whenever modifying `SigmaOS-init-openrc` code, tests, manifests, 
 |-------|-------|
 | **Name** | `SigmaOS-init-openrc` |
 | **Kebab** | `init-openrc` |
-| **Description** | OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets the default runlevel to boot. The installer can select this init system via the TUI. |
-| **Version** | 1.0.0 |
+| **Description** | OpenRC service-script generator, unit translator, and runlevel enable-state manager for SigmaOS |
+| **Version** | 0.1.0 |
 | **Kind** | init |
-| **Category** | Utilities |
-| **Language** | unknown |
+| **Category** | sigmaos |
+| **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | "init" |
+| **Provides** | `init-openrc`, `unit-to-openrc-translation`, `openrc-runlevel-links` |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Implemented — see STATUS.md
-- **Maturity:** Stable
-- **Test Evidence:** Service scripts tested on target init system
-- **Next Milestone:** Integration with system profile
-- **CI Workflows:** ci.yml
+- **Working State:** Implemented & Tested — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** 9 library AAA tests + 6 CLI contract tests; DEP-8 smoke and reproducible `.deb` double-build pass
+- **Next Milestone:** init-freedom CI matrix coverage alongside systemd/runit/s6 adapters
+- **CI Workflows:** ci.yml, component-ci.yml
 - **Git State:** `main` @ 1122ecc; uncommitted changes present
 
 ## 3. Rules & Guidelines
@@ -45,13 +45,26 @@ Use this skill whenever modifying `SigmaOS-init-openrc` code, tests, manifests, 
 ### 3.2 Component-Specific Rules
 
 ### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
+- **Debian Parity & Mechanism/Policy Separation:** Decouple core mechanism (`src/lib.rs`) from CLI/policy (`src/main.rs`), supporting `--help`, `--version`, `--json`, and `--dry-run`.
+- **Defensive Systems Discipline:** Validate all paths against `/` and `..` traversal, reject untrusted symlinks, and use atomic file writes with RAII rollback.
+- **Swappable Stack Contracts:** Keep `COMPONENT.toml` (`provides`, `depends_on`) and `tools-sigmaos.sh` synchronized with `SigmaOS/COMPONENTS.toml`.
+
+### SigmaOS & Debian Engineering Principles
+- **Architecture & Design:** SOLID (SRP, OCP, LSP, ISP, DIP), GRASP, Separation of Mechanism & Policy, Law of Demeter, CQS/CQRS, Composition over Inheritance, Gall's Law, Power of Ten, Deutsch Limit, and Rule of Three.
+- **Code Quality & Safety:** `#![forbid(unsafe_code)]`, `#![deny(clippy::all)]`, DRY/KISS/YAGNI, Boy Scout Rule, Zero-Copy where practical, Fail-Fast errors, Secure Defaults, and SigmaOS-only identity (`GPL-3.0-or-later`).
+- **Testing & CI/CD:** Deterministic unit + `tests/` CLI integration tests following Arrange-Act-Assert (AAA) and FIRST, including failure-path tests.
 
 
 ### 3.3 Build & Test Commands
 
 ```sh
-./tools-sigmaos.sh check
+cargo fmt --all -- --check
+cargo clippy --offline --all-targets --all-features -- -D warnings
+cargo build --offline
+cargo test --offline
+bash -n scripts/build-deb.sh debian/tests/smoke tests/dep8_smoke.sh tests/reproducible-deb.sh
+bash tests/dep8_smoke.sh
+bash tests/reproducible-deb.sh
 ```
 
 ## 4. Competitor Gap Analysis

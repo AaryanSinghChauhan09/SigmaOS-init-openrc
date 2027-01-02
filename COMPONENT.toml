@@ -10,7 +10,7 @@ format = "source"
 id = "sigmaos-init-openrc"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets the default runlevel to boot. The installer can select this init system via the TUI."
+description = "OpenRC service-script generator, unit translator, and runlevel enable-state manager for SigmaOS"
 
 [component.metadata]
 category = "sigmaos"
@@ -18,12 +18,12 @@ branch = "main"
 docs = "github-wiki"
 
 [contract]
-provides = ["init"]
+provides = ["init-openrc", "unit-to-openrc-translation", "openrc-runlevel-links"]
 depends_on = []
 
 [maturity]
-status = "Stable"
-test_evidence = "Service scripts tested on target init system"
-next_milestone = "Integration with system profile"
+status = "Implemented"
+test_evidence = "cargo test --offline: 9 library AAA tests (parse happy/failure, semantic restart rejection, translation script + runlevel memberships, missing ExecStart, traversal-shaped service/runlevel rejection, atomic dry-run writes, enable-state idempotence + unsafe identity rejection, render/validate contract) and 6 CLI contract tests (help/version exit 0, usage exit 2, convert + dry-run, enable/is-enabled lifecycle, render-script/validate/default-runlevel, missing-unit exit 1); cargo clippy -D warnings and cargo fmt --check clean; tests/dep8_smoke.sh and tests/reproducible-deb.sh pass locally"
+next_milestone = "Wire OpenRC runlevel membership into the SigmaOS init-freedom CI matrix alongside systemd/runit/s6 adapters"
 
 # ---

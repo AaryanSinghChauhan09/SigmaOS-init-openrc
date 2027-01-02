@@ -1,48 +1,52 @@
-# SigmaOS-init-openrc Component Wiki
+# SigmaOS-init-openrc — Component Guide
 
-OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets the default runlevel to boot. The installer can select this init system via the TUI
+OpenRC adapter for the SigmaOS init-freedom family: systemd-style units in,
+`openrc-run` service scripts and runlevel memberships out.
 
-## Overview
+## Architecture
 
-SigmaOS-init-openrc is a SigmaOS component. **Kind:** init · **Category:** sigmaos
+- `src/lib.rs` — pure mechanism: unit parsing, OpenRC translation,
+  atomic script/link writes, and runlevel enable-state queries. Typed
+  errors (`InitOpenrcError`), zero third-party dependencies.
+- `src/main.rs` — policy/CLI layer: `convert`, `enable`, `disable`,
+  `is-enabled`, plus the standalone `render-script`, `validate`, and
+  `default-runlevel` commands.
 
-**Provides:** `init`
+## Translation rules
 
-**Depends on:** (none)
+| Unit field | OpenRC emission |
+|------------|-----------------|
+| `Description=` | `description="…"` |
+| `ExecStart=` | `command="…"` plus `command_args="…"` with per-argument shell quoting |
+| `User=` | `command_user='…'` |
+| `WorkingDirectory=` | `directory='…'` |
+| `Restart=` (not `no`) | `supervisor=supervise-daemon` |
+| `Restart=no` | `command_background=true` plus a `/run/<svc>.pid` pidfile |
+| `Environment=` | `export KEY='VALUE'` lines |
+| `After=` | `depend() { need … }` (`network.target` maps to `net`) |
+| `WantedBy=` | `runlevels/<mapped-runlevel>/<service>` membership links |
 
-**License:** GPL-3.0-or-later · **Maturity:** Stable
+Target mapping: `multi-user`, `graphical`, and `default` targets enable in
+the `default` runlevel; `network`, `network-online`, `boot`, and `sysinit`
+targets enable in the `boot` runlevel; any other validated target keeps a
+stem-derived runlevel.
 
-**Test evidence:** Service scripts tested on target init system
+## Enable-state semantics
 
-## Engineering principles
+`enable`/`disable`/`is-enabled` operate on runlevel membership symlinks
+(`<state>/<runlevel>/<service>` → `/etc/init.d/<service>`), written
+atomically through a temporary symlink plus rename, and skipped under
+`--dry-run`. `is-enabled` exits nonzero when the unit is not enabled, so
+maintainer scripts can gate on it directly.
 
-SigmaOS components follow fleet-wide rules: single responsibility,
-fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
-AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
-`#![forbid(unsafe_code)]` outside kernel/driver modules.
+## Packaging
 
-## Development & verification
+`scripts/build-deb.sh` produces `sigmaos-init-openrc` `.deb` payloads with
+pinned `SOURCE_DATE_EPOCH`, normalized permissions and mtimes, generated
+manpages, and a `.buildinfo` record. `debian/tests/{control,smoke}` carry
+the DEP-8 contract exercised locally by `tests/dep8_smoke.sh`.
 
-Run the build/test/lint gates before committing:
+## Verification
 
-```sh
-cargo build
-cargo test
-cargo clippy -- -D warnings
-cargo fmt --check
-```
-
-See `AGENTS.md` and `COMPONENT.toml` for the full contract and agent rules.
-
-## Roadmap
-
-**Next milestone:** Integration with system profile
-
-## See Also
-
-- [Home](Home.md)
-- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
-
----
-
-*This page summarizes registry metadata; implementation details are established from the component repository's source, CI, and release evidence.*
+See the fleet verification gate in `AGENTS.md`; the reproducibility proof
+lives in `tests/reproducible-deb.sh`.

@@ -4,9 +4,13 @@ version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-init-openrc"
-description = "OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets the default runlevel to boot. The installer can select this init system via the TUI."
+description = "OpenRC service-script generator, unit translator, and runlevel enable-state manager for SigmaOS"
+publish = false
+
 [[bin]]
 name = "sigmaos-init-openrc"
 path = "src/main.rs"
-[dependencies]
-serde = { version = "1.0", features = ["derive"] }
+
+[lib]
+name = "sigmaos_init_openrc_lib"
+path = "src/lib.rs"
